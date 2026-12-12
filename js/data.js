@@ -18,7 +18,7 @@ const MERCH = [
     id: "zip-khudi",
     title: "Зип-худи MellSher",
     text: "7 000 ₽",
-    note: "можно купить на концертах",
+    soldOut: true,
     image: "assets/merch/zip-khudi.jpg",
     href: "https://kapusta.shop/5opkaMellsher/zip-khudi-mellsher",
   },
@@ -26,10 +26,9 @@ const MERCH = [
     id: "futbolka-bessmertnyy-dar",
     title: "Футболка «Бессмертный дар»",
     text: "3 500 ₽",
-    note: "можно купить на концертах",
-    unavailable: true,
+    soldOut: true,
     image: "assets/merch/futbolka-bessmertnyy-dar.jpg",
-    href: "",
+    href: "https://kapusta.shop/5opkaMellsher",
   },
   {
     id: "futbolka-kh",
@@ -85,15 +84,6 @@ const LINKS = [
   { id: "discord", title: "Discord", text: "Сервер комьюнити", href: SITE.discord },
   { id: "donate", title: "Донат", text: "DonationAlerts", href: SITE.donate },
   { id: "vk", title: "VK", text: "Музыкальная страница", href: SITE.vk },
-];
-
-const TOUR = [
-  { date: "21.11", city: "Казань", href: "https://xxl.tours/" },
-  { date: "22.11", city: "Уфа", href: "https://xxl.tours/" },
-  { date: "27.11", city: "Ростов-на-Дону", href: "https://xxl.tours/" },
-  { date: "04.12", city: "Ижевск", href: "https://xxl.tours/" },
-  { date: "06.12", city: "Екатеринбург", href: "https://xxl.tours/" },
-  { date: "07.12", city: "Самара", href: "https://xxl.tours/" },
 ];
 
 const STREAMS = [
@@ -291,14 +281,25 @@ const SERIES = [
 const RELEASES = [
   // Альбомы / EP
   {
+    id: "bar-2",
+    title: "БАР-2",
+    year: 2026,
+    date: "2026-12-11",
+    type: "album",
+    kind: "Сольный альбом",
+    featured: true,
+    badge: "Новый релиз",
+    cover: "assets/covers/bar-2.jpg",
+    text: "Третий сольный альбом: БАР, Давай соврём, Сжигай меня, Живым и другие.",
+    href: "https://music.yandex.ru/album/45316222",
+  },
+  {
     id: "hm3",
     title: "HEAVY METAL 3",
     year: 2026,
     date: "2026-10-30",
     type: "album",
     kind: "EP с 5opka",
-    featured: true,
-    badge: "Новый релиз",
     cover: "assets/covers/hm3.png",
     text: "Спонтанный EP из перерыва между концертами «Прощального тура»: три трека в стиле Viperr.",
     href: "https://music.thefence.me/hm3rrr",
@@ -310,8 +311,6 @@ const RELEASES = [
     date: "2026-10-23",
     type: "track",
     kind: "Сольный сингл",
-    featured: true,
-    badge: "Новый сингл",
     cover: "assets/covers/razgrom.png",
     text: "Название и обложка — отсылка к «Бойцовскому клубу», одному из любимых произведений Игоря.",
     href: "https://music.yandex.ru/album/44513487/track/157205002",

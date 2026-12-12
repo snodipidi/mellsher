@@ -398,7 +398,6 @@ function mountChrome(active) {
           <a href="streams.html">Нарезки</a>
           <a href="music.html">Музыка</a>
           <a href="films.html">Фильмы</a>
-          <a href="index.html#tour">Тур</a>
           <a href="index.html#merch">Мерч</a>
           <a href="index.html#fans">Аудитория</a>
           <a href="index.html#links">Ссылки</a>
@@ -586,19 +585,6 @@ function filmCard(item) {
   return `<a class="card clip-card film-card is-link" id="${esc(item.id)}" href="${href}">${inner}</a>`;
 }
 
-function tourCards() {
-  return TOUR.map((show, index) => {
-    const last = index === TOUR.length - 1;
-    return `<a class="tour-card${last ? " is-last" : ""}" href="${esc(show.href)}" target="_blank" rel="noopener noreferrer">
-    <span class="tour-main">
-      <span class="tour-date">${esc(show.date)}</span>
-      <strong class="tour-city">${esc(show.city)}</strong>
-    </span>
-    <span class="tour-btn"><span>→</span> Билеты</span>
-  </a>`;
-  }).join("");
-}
-
 function renderHome() {
   $("#page").innerHTML = `
     <section class="hero">
@@ -608,10 +594,6 @@ function renderHome() {
       <button class="scroll-cue" type="button" data-down>Крутите вниз</button>
     </section>
     <div class="wrap">
-      <section class="section" id="tour">
-        ${sectionTitle("Прощальный тур", "https://xxl.tours/", "Все даты")}
-        <div class="tour-row" style="--tour-rows:${Math.ceil(TOUR.length / 2)}">${tourCards()}</div>
-      </section>
       <section class="section" id="merch">
         ${sectionTitle("Мерч", SITE.merch, "Весь магазин")}
         <div class="merch-grid">${MERCH.map(merchCard).join("")}</div>
@@ -660,7 +642,7 @@ function renderHome() {
       <div class="live-frame"><iframe title="Трансляция MellSher на Twitch" allowfullscreen></iframe></div>
     </section>`;
 
-  $("[data-down]").addEventListener("click", () => $("#tour").scrollIntoView({ behavior: "smooth" }));
+  $("[data-down]").addEventListener("click", () => $("#merch").scrollIntoView({ behavior: "smooth" }));
   bindScrollers($("#page"));
   // bindTourEgg(); // пасхалка-стикер временно выкл.
   const frame = $(".live-frame iframe");
@@ -851,7 +833,7 @@ function renderSeriesPage() {
 }
 
 function homeReleaseItems() {
-  const order = ["hm3", "razgrom", "dar", "magnum", "opus", "x", "svet"];
+  const order = ["bar-2", "hm3", "razgrom", "dar", "magnum", "opus", "x"];
   return order.map((id) => RELEASES.find((item) => item.id === id)).filter(Boolean);
 }
 
@@ -957,9 +939,9 @@ function renderMusic() {
             <a class="btn yellow" href="${SITE.music}" target="_blank" rel="noopener noreferrer">Яндекс Музыка</a>
           </article>
           <article class="panel">
-            <h3>Разгром</h3>
-            <p>Новый сольный сингл — лид к третьему альбому, с отсылкой к «Бойцовскому клубу».</p>
-            <a class="btn pink" href="https://music.thefence.me/psrazgromlsh" target="_blank" rel="noopener noreferrer">Слушать сингл</a>
+            <h3>БАР-2</h3>
+            <p>Новый сольный альбом — БАР, Давай соврём, Сжигай меня и другие.</p>
+            <a class="btn pink" href="https://music.yandex.ru/album/45316222" target="_blank" rel="noopener noreferrer">Слушать альбом</a>
           </article>
         </div>
       </div>
