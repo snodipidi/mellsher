@@ -13,7 +13,46 @@ const SITE = {
   vk: "https://vk.com/mellshermuz",
 };
 
+const TOUR_TG = "https://t.me/tour_5opka_mellsher";
+const TOUR = [
+  { date: "19.03", city: "Челябинск", meet: "6b219a4f883372e4b1c04061", tickets: "6b21625a77dc3f7962b25279", vk: "https://vk.com/5opka_mellsher_chlb" },
+  { date: "21.03", city: "Екатеринбург", meet: "6b219c32b85afc445cbd17d3", tickets: "6b21643b09c169b5ac3758f3", vk: "https://vk.com/5opka_mellsher_ekb" },
+  { date: "26.03", city: "Новосибирск", meet: "6b21a0835d921b07dd21bb1b", tickets: "6b2296761d8d65a00eaa77bc", vk: "https://vk.ru/5opka_mellsher_nsk" },
+  { date: "28.03", city: "Омск", meet: "6b21a0b729364ca242043b4b", tickets: "6b228280344802495ed880a0", vk: "https://vk.com/5opka_mellsher_omsk" },
+  { date: "02.04", city: "Нижний Новгород", meet: "6b219cb70c256dbd7f197796", tickets: "6b21668ee97192966db59cd0", vk: "https://vk.ru/5opka_mellsher_nn" },
+  { date: "03.04", city: "Казань", meet: "6b219d08b27b915c8349371c", tickets: "6b216b6cc8a18fc7a3abff04", vk: "https://vk.com/5opka_mellsher_kzn" },
+  { date: "16.04", city: "Москва", meet: "6b219d78a324768ccb79a6a2", tickets: "6b216f115096b48851a72f36", vk: "https://vk.com/5opka_mellsher_msk" },
+  { date: "17.04", city: "Воронеж", meet: "6b21a0e860b5d29faae9c681", tickets: "6b22873551a6a8ea1832bc3e", vk: "https://vk.com/5opka_mellsher_vrn" },
+  { date: "23.04", city: "Калининград", meet: "6b21a6b7714a59d7b2f1ee39", tickets: "6b228a7723d7a0a050da4d2c", vk: "https://vk.ru/5opka_mellsher_kln" },
+  { date: "25.04", city: "Санкт-Петербург", meet: "6b219db629364ca242043ad2", tickets: "6b217f2273e67af0399977bf", vk: "https://vk.com/5opka_mellsher_spb" },
+  { date: "30.04", city: "Ростов-на-Дону", meet: "6b219df60c256dbd7f1977cb", tickets: "6b21833018a276767a53089f", vk: "https://vk.com/5opka_mellsher_rnd" },
+  { date: "07.05", city: "Ставрополь", meet: "6b219e4429364ca242043ae8", tickets: "6b2184c0ef953b703bdf04e5", vk: "https://vk.ru/5opka_mellsher_stw" },
+  { date: "08.05", city: "Краснодар", meet: "6b219d4460b5d29faae9c644", tickets: "6b218834c17bc167b532711b", vk: "https://vk.com/5opka_mellsher_krd" },
+];
+
 const MERCH = [
+  {
+    id: "futbolka-bessmertnyy-dar",
+    title: "Футболка «Бессмертный дар»",
+    text: "4 000 ₽",
+    image: "assets/merch/futbolka-bessmertnyy-dar.jpg",
+    href: "https://kapusta.shop/5opkaMellsher/futbolka-bessmertnyy-dar",
+  },
+  {
+    id: "magnum-opossum",
+    title: "Игрушка «Магнум Опоссум»",
+    text: "10 000 ₽",
+    image: "assets/merch/magnum-opossum.jpg",
+    href: "https://kapusta.shop/5opkaMellsher/kollektsionnaya-igrushka-magnum-opossum",
+  },
+  {
+    id: "khudi-bar2",
+    title: "Худи «БАР-2»",
+    text: "8 000 ₽",
+    soldOut: true,
+    image: "assets/merch/khudi-bar2.jpg",
+    href: "https://kapusta.shop/5opkaMellsher/melsher-khudi-belyy",
+  },
   {
     id: "zip-khudi",
     title: "Зип-худи MellSher",
@@ -21,14 +60,6 @@ const MERCH = [
     soldOut: true,
     image: "assets/merch/zip-khudi.jpg",
     href: "https://kapusta.shop/5opkaMellsher/zip-khudi-mellsher",
-  },
-  {
-    id: "futbolka-bessmertnyy-dar",
-    title: "Футболка «Бессмертный дар»",
-    text: "3 500 ₽",
-    soldOut: true,
-    image: "assets/merch/futbolka-bessmertnyy-dar.jpg",
-    href: "https://kapusta.shop/5opkaMellsher",
   },
   {
     id: "futbolka-kh",
@@ -47,28 +78,12 @@ const MERCH = [
     href: "https://kapusta.shop/5opkaMellsher/futbolka-neudachnik",
   },
   {
-    id: "futbolka-mne-khorosho",
-    title: "Футболка «Мне хорошо»",
-    text: "3 000 ₽",
-    soldOut: true,
-    image: "assets/merch/futbolka-mne-khorosho.jpg",
-    href: "https://kapusta.shop/5opkaMellsher/futbolka-mne-khorosho",
-  },
-  {
     id: "futbolka-etapy",
-    title: "Футболка «Этапы идеальных разрушений»",
+    title: "Футболка «ЭИР»",
     text: "3 500 ₽",
     soldOut: true,
     image: "assets/merch/futbolka-etapy.jpg",
     href: "https://kapusta.shop/5opkaMellsher/futbolka-etapy-idealnykh-razrusheniy",
-  },
-  {
-    id: "futbolka-demon",
-    title: "Футболка «Демон»",
-    text: "3 000 ₽",
-    soldOut: true,
-    image: "assets/merch/futbolka-angel-1.jpg",
-    href: "https://kapusta.shop/5opkaMellsher/futbolka-angel-1",
   },
 ];
 

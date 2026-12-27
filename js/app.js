@@ -176,6 +176,23 @@ function linkCard(item) {
     </a>`;
 }
 
+function tourLink(eventId, meet) {
+  const token = meet
+    ? "eyJhbGciOiJIUzI1NiIsImlzcyI6InRpY2tldHNjbG91ZC5ydSIsInR5cCI6IkpXVCJ9.eyJwIjoiNjk3MjM5ODg3YTE5NTk0MWEyNTlmYjI2In0.aSxMMWSrnPzxvLGny8Jmjzxi6t4Xx6aYDxy7mHyKwok"
+    : "eyJhbGciOiJIUzI1NiIsImlzcyI6InRpY2tldHNjbG91ZC5ydSIsInR5cCI6IkpXVCJ9.eyJwIjoiNjg1ZDVhOGJmOWRlMzk0YzkyM2VlZTI2In0.Jqnn0UrJ6FEC4RNaktmo_qq3aPqJ7KL0qDLtDIPrWt4";
+  return `https://m5.tours/#ticketscloud:event=${eventId}&token=${token}&lang=ru`;
+}
+
+function tourCard(item) {
+  return `<article class="tour-card">
+    <div class="tour-main">
+      <span class="tour-date">${esc(item.date)}</span>
+      <h3 class="tour-city">${esc(item.city)}</h3>
+    </div>
+    <a class="tour-btn" href="${esc(tourLink(item.tickets, false))}" target="_blank" rel="noopener noreferrer">Купить билет</a>
+  </article>`;
+}
+
 function merchCard(item) {
   const sold = item.soldOut ? `<span class="merch-sold">Sold out</span>` : "";
   const price = item.text
@@ -398,6 +415,7 @@ function mountChrome(active) {
           <a href="streams.html">Нарезки</a>
           <a href="music.html">Музыка</a>
           <a href="films.html">Фильмы</a>
+          <a href="index.html#tour">Прощальный тур</a>
           <a href="index.html#merch">Мерч</a>
           <a href="index.html#fans">Аудитория</a>
           <a href="index.html#links">Ссылки</a>
@@ -603,6 +621,10 @@ function renderHome() {
         </span>
         <span class="bar-story-go">Открыть</span>
       </a>
+      <section class="section" id="tour">
+        ${sectionTitle("Прощальный тур", "https://m5.tours/", "Сайт тура")}
+        <div class="tour-list">${TOUR.map(tourCard).join("")}</div>
+      </section>
       <section class="section" id="merch">
         ${sectionTitle("Мерч", SITE.merch, "Весь магазин")}
         <div class="merch-grid">${MERCH.map(merchCard).join("")}</div>
@@ -651,7 +673,7 @@ function renderHome() {
       <div class="live-frame"><iframe title="Трансляция MellSher на Twitch" allowfullscreen></iframe></div>
     </section>`;
 
-  $("[data-down]").addEventListener("click", () => $("#merch").scrollIntoView({ behavior: "smooth" }));
+  $("[data-down]").addEventListener("click", () => $("#tour").scrollIntoView({ behavior: "smooth" }));
   bindScrollers($("#page"));
   // bindTourEgg(); // пасхалка-стикер временно выкл.
   const frame = $(".live-frame iframe");
