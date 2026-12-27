@@ -594,6 +594,15 @@ function renderHome() {
       <button class="scroll-cue" type="button" data-down>Крутите вниз</button>
     </section>
     <div class="wrap">
+      <a class="bar-story" href="https://bar-2.mellsher.ru/" target="_blank" rel="noopener noreferrer">
+        <img src="assets/covers/bar-2.jpg" alt="">
+        <span class="bar-story-copy">
+          <span class="bar-story-kicker">БАР-2</span>
+          <strong>История создания альбома <i>(by snowier)</i></strong>
+          <span>Как собирался альбом — и всё, что вокруг него.</span>
+        </span>
+        <span class="bar-story-go">Открыть</span>
+      </a>
       <section class="section" id="merch">
         ${sectionTitle("Мерч", SITE.merch, "Весь магазин")}
         <div class="merch-grid">${MERCH.map(merchCard).join("")}</div>
@@ -941,7 +950,10 @@ function renderMusic() {
           <article class="panel">
             <h3>БАР-2</h3>
             <p>Новый сольный альбом — БАР, Давай соврём, Сжигай меня и другие.</p>
-            <a class="btn pink" href="https://music.yandex.ru/album/45316222" target="_blank" rel="noopener noreferrer">Слушать альбом</a>
+            <div class="actions">
+              <a class="btn pink" href="https://music.yandex.ru/album/45316222" target="_blank" rel="noopener noreferrer">Слушать альбом</a>
+              <a class="btn" href="https://bar-2.mellsher.ru/" target="_blank" rel="noopener noreferrer">История альбома (by snowier)</a>
+            </div>
           </article>
         </div>
       </div>
